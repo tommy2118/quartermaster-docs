@@ -117,7 +117,6 @@ export default function (eleventyConfig) {
     templateFormats: ["njk", "md", "html"],
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
-    // For GitHub Pages project sites (username.github.io/repo-name):
-    // pathPrefix: process.env.GITHUB_ACTIONS ? "/quartermaster-docs/" : "/",
+    pathPrefix: process.env.GITHUB_ACTIONS ? "/quartermaster-docs/" : "/",
   };
 }
