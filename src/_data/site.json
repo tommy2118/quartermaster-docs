@@ -1,0 +1,19 @@
+{
+  "name": "Quartermaster",
+  "description": "Provision static websites and Rails applications from a single canonical specification.",
+  "url": "https://tommy2118.github.io/quartermaster-docs",
+  "author": {
+    "name": "Tommy A. Caruso Sr.",
+    "email": "tommy.caruso2118@gmail.com"
+  },
+  "language": "en",
+  "theme": {
+    "color": "#1e293b"
+  },
+  "analytics": {
+    "ga4": ""
+  },
+  "forms": {
+    "web3formsKey": ""
+  }
+}

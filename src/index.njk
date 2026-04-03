@@ -1,0 +1,83 @@
+---
+layout: layouts/base.njk
+title: Home
+description: "Quartermaster scaffolds static websites and Rails applications from a canonical specification."
+---
+
+<section class="hero bg-base-200 py-20">
+  <div class="container mx-auto px-4 text-center">
+    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+      {{ site.name }}
+    </h1>
+    <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+      {{ site.description }}
+    </p>
+    <div class="flex gap-4 justify-center">
+      <a href="/getting-started/" class="btn btn-primary btn-lg">Get Started</a>
+      <a href="https://github.com/tommy2118/quartermaster" class="btn btn-outline btn-lg">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="container mx-auto px-4 py-16">
+  <h2 class="text-3xl font-bold text-center mb-12">Two Modes, One Tool</h2>
+  <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+    <div class="card bg-base-100 shadow-md">
+      <div class="card-body">
+        <h3 class="card-title text-xl">Static Mode</h3>
+        <p class="text-gray-600">Eleventy 3.1 + Tailwind CSS 4.1 + DaisyUI 5 + Stimulus 3.2. For story sites, marketing pages, documentation, and portfolios.</p>
+        <div class="mt-4">
+          <code class="bg-base-200 px-3 py-1 rounded text-sm">qm new my-site</code>
+        </div>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow-md">
+      <div class="card-body">
+        <h3 class="card-title text-xl">Rails Mode</h3>
+        <p class="text-gray-600">Rails 8+ with Propshaft, Solid Queue, Solid Cache, built-in auth, and PostgreSQL. For applications needing a database and backend.</p>
+        <div class="mt-4">
+          <code class="bg-base-200 px-3 py-1 rounded text-sm">qm new my-app --mode=rails</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-base-200 py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Generators</h2>
+    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <div class="text-center">
+        <div class="text-4xl mb-3">+</div>
+        <h3 class="font-semibold mb-2">Pages</h3>
+        <code class="text-sm">qm generate page about</code>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl mb-3">~</div>
+        <h3 class="font-semibold mb-2">Controllers</h3>
+        <code class="text-sm">qm generate controller toggle</code>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl mb-3">^</div>
+        <h3 class="font-semibold mb-2">Promotion</h3>
+        <code class="text-sm">qm promote --to=rails</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mx-auto px-4 py-16">
+  <h2 class="text-3xl font-bold text-center mb-12">7 Preset Stimulus Controllers</h2>
+  <div class="flex flex-wrap gap-3 justify-center max-w-2xl mx-auto">
+    <span class="badge badge-lg badge-outline">toggle</span>
+    <span class="badge badge-lg badge-outline">animate</span>
+    <span class="badge badge-lg badge-outline">mobile-nav</span>
+    <span class="badge badge-lg badge-outline">form</span>
+    <span class="badge badge-lg badge-outline">reading-progress</span>
+    <span class="badge badge-lg badge-outline">clipboard</span>
+    <span class="badge badge-lg badge-outline">analytics</span>
+  </div>
+  <p class="text-center text-gray-600 mt-4">
+    Battle-tested controllers from the Static Site Spec, ready to use.
+  </p>
+</section>

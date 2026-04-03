@@ -1,0 +1,54 @@
+<header class="bg-white border-b border-gray-200">
+  <nav class="container mx-auto px-4" data-controller="mobile-nav">
+    <div class="flex items-center justify-between h-16">
+      {# Logo / Site Name #}
+      <a href="/" class="text-xl font-bold">
+        {{ site.name }}
+      </a>
+
+      {# Desktop Navigation #}
+      <ul class="hidden md:flex items-center gap-6">
+        {% for item in navigation.main %}
+        <li>
+          <a
+            href="{{ item.url }}"
+            class="text-gray-600 hover:text-gray-900 transition-colors{% if page.url == item.url %} text-gray-900 font-medium{% endif %}"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {# Mobile Menu Button #}
+      <button
+        type="button"
+        class="md:hidden p-2 -mr-2"
+        data-controller="toggle"
+        data-action="click->toggle#toggle"
+        aria-expanded="false"
+        aria-label="Toggle menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    {# Mobile Navigation #}
+    <div data-toggle-target="content" class="hidden md:hidden pb-4">
+      <ul class="flex flex-col gap-2">
+        {% for item in navigation.main %}
+        <li>
+          <a
+            href="{{ item.url }}"
+            class="block py-2 text-gray-600 hover:text-gray-900{% if page.url == item.url %} text-gray-900 font-medium{% endif %}"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </nav>
+</header>

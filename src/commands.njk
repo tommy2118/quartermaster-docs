@@ -1,0 +1,58 @@
+---
+layout: layouts/page.njk
+title: Commands
+description: "Complete reference for all Quartermaster CLI commands."
+---
+
+<h2 class="text-2xl font-bold mb-4">qm new NAME</h2>
+<p class="mb-2">Scaffold a new project.</p>
+<div class="overflow-x-auto mb-8">
+  <table class="table">
+    <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>--mode</code></td><td>static</td><td>Project mode: <code>static</code> or <code>rails</code></td></tr>
+      <tr><td><code>--skip-prompts</code></td><td>false</td><td>Use defaults for all prompts</td></tr>
+      <tr><td><code>--git</code></td><td>true</td><td>Initialize a git repository</td></tr>
+      <tr><td><code>--install</code></td><td>false</td><td>Run npm install after scaffolding</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold mb-4">qm generate page NAME</h2>
+<p class="mb-2">Create a new page with frontmatter.</p>
+<div class="overflow-x-auto mb-8">
+  <table class="table">
+    <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>--layout</code></td><td>page</td><td>Layout: <code>page</code> or <code>base</code></td></tr>
+      <tr><td><code>--title</code></td><td>(derived)</td><td>Page title (defaults to titleized name)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold mb-4">qm generate controller NAME</h2>
+<p class="mb-4">Create a Stimulus controller. If the name matches a preset (toggle, animate, mobile-nav, form, reading-progress, clipboard, analytics), the full implementation is used.</p>
+<pre class="bg-base-200 p-4 rounded-lg mb-8"><code>qm generate controller list    # Show available presets</code></pre>
+
+<h2 class="text-2xl font-bold mb-4">qm generate post TITLE</h2>
+<p class="mb-8">Create a blog post at <code>src/content/posts/</code> with frontmatter, today's date, and <code>draft: true</code>.</p>
+
+<h2 class="text-2xl font-bold mb-4">qm generate project TITLE</h2>
+<p class="mb-2">Create a portfolio project at <code>src/portfolio/projects/</code>.</p>
+<div class="overflow-x-auto mb-8">
+  <table class="table">
+    <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>--category</code></td><td>(blank)</td><td>Project category</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold mb-4">qm validate</h2>
+<p class="mb-8">Run the Section 10 quality checklist against the current project. Returns exit code 0 (pass) or 1 (fail) for CI integration.</p>
+
+<h2 class="text-2xl font-bold mb-4">qm promote --to=rails</h2>
+<p class="mb-8">Convert a static site to a Rails application. Creates a sibling directory with converted templates, data, and routes.</p>
+
+<h2 class="text-2xl font-bold mb-4">qm version</h2>
+<p>Print the gem version and spec version. Also available as <code>qm --version</code> or <code>qm -v</code>.</p>

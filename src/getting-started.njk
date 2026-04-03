@@ -1,0 +1,45 @@
+---
+layout: layouts/page.njk
+title: Getting Started
+description: "Install Quartermaster and scaffold your first project in under a minute."
+---
+
+<h2 class="text-2xl font-bold mb-4">Installation</h2>
+
+<pre class="bg-base-200 p-4 rounded-lg mb-8"><code>gem install quartermaster</code></pre>
+
+<h2 class="text-2xl font-bold mb-4">Create a Static Site</h2>
+
+<pre class="bg-base-200 p-4 rounded-lg mb-4"><code>qm new my-site
+cd my-site
+npm install
+npm run dev</code></pre>
+
+<p class="mb-8">Quartermaster prompts for site name, description, author, and optional integrations (GA4, Web3Forms). Use <code>--skip-prompts</code> for defaults.</p>
+
+<h2 class="text-2xl font-bold mb-4">Create a Rails App</h2>
+
+<pre class="bg-base-200 p-4 rounded-lg mb-4"><code>qm new my-app --mode=rails
+cd my-app
+bin/rails db:create db:migrate
+bin/dev</code></pre>
+
+<p class="mb-8">Requires Rails CLI installed. Generates a Rails 8+ app with PostgreSQL, Propshaft, Tailwind CSS, Solid Queue/Cache/Cable, and built-in authentication.</p>
+
+<h2 class="text-2xl font-bold mb-4">Generate Components</h2>
+
+<p class="mb-4">Inside a Quartermaster project, generate pages, controllers, posts, and projects:</p>
+
+<pre class="bg-base-200 p-4 rounded-lg mb-4"><code>qm generate page about
+qm generate controller toggle
+qm generate post "My First Post"
+qm generate project "Custom Bookshelf" --category=Furniture</code></pre>
+
+<h2 class="text-2xl font-bold mb-4">Promote to Rails</h2>
+
+<p class="mb-4">Convert a static site to a Rails application:</p>
+
+<pre class="bg-base-200 p-4 rounded-lg mb-4"><code>cd my-site
+qm promote --to=rails</code></pre>
+
+<p>Creates a sibling Rails app with your pages converted to ERB views, data files converted to YAML config, a PagesController wired up, and all Stimulus controllers and CSS transferred untouched.</p>

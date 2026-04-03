@@ -1,0 +1,52 @@
+---
+layout: layouts/page.njk
+title: Templates
+description: "What Quartermaster generates: file by file."
+---
+
+<h2 class="text-2xl font-bold mb-4">Static Mode Output</h2>
+<p class="mb-4">Running <code>qm new my-site</code> produces 22 files:</p>
+
+<div class="overflow-x-auto mb-8">
+  <table class="table table-sm">
+    <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>package.json</code></td><td>Node dependencies, npm scripts</td></tr>
+      <tr><td><code>eleventy.config.js</code></td><td>Build config, CSS processing, filters</td></tr>
+      <tr><td><code>.gitignore</code></td><td>Git ignore rules</td></tr>
+      <tr><td><code>README.md</code></td><td>Project documentation</td></tr>
+      <tr><td><code>CLAUDE.md</code></td><td>AI pairing context</td></tr>
+      <tr><td><code>.quartermaster</code></td><td>Project marker (version, mode, spec)</td></tr>
+      <tr><td><code>.github/workflows/deploy.yml</code></td><td>GitHub Pages deployment</td></tr>
+      <tr><td><code>src/_data/site.json</code></td><td>Site metadata</td></tr>
+      <tr><td><code>src/_data/navigation.json</code></td><td>Navigation structure</td></tr>
+      <tr><td><code>src/_includes/layouts/base.njk</code></td><td>Root HTML layout</td></tr>
+      <tr><td><code>src/_includes/layouts/page.njk</code></td><td>Standard page layout</td></tr>
+      <tr><td><code>src/_includes/partials/head.njk</code></td><td>Meta tags, OG, stylesheets</td></tr>
+      <tr><td><code>src/_includes/partials/nav.njk</code></td><td>Navigation with mobile menu</td></tr>
+      <tr><td><code>src/_includes/partials/footer.njk</code></td><td>Footer with copyright</td></tr>
+      <tr><td><code>src/_includes/partials/scripts.njk</code></td><td>Stimulus, analytics, forms</td></tr>
+      <tr><td><code>src/assets/css/main.css</code></td><td>Tailwind + DaisyUI + custom styles</td></tr>
+      <tr><td><code>src/assets/js/application.js</code></td><td>Stimulus setup</td></tr>
+      <tr><td><code>src/index.njk</code></td><td>Homepage</td></tr>
+      <tr><td><code>src/404.njk</code></td><td>404 page</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold mb-4">Stack</h2>
+<div class="overflow-x-auto mb-8">
+  <table class="table table-sm">
+    <thead><tr><th>Technology</th><th>Version</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Eleventy</td><td>3.1.x</td><td>Static site generator</td></tr>
+      <tr><td>Tailwind CSS</td><td>4.1.x</td><td>Utility-first CSS</td></tr>
+      <tr><td>DaisyUI</td><td>5.x</td><td>Component library</td></tr>
+      <tr><td>Stimulus</td><td>3.2.x</td><td>JavaScript behavior</td></tr>
+      <tr><td>PostCSS</td><td>8.x</td><td>CSS processing</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold mb-4">Spec Authority</h2>
+<p>Every template produces output identical to <a href="https://github.com/tommy2118/static_site_spec" class="link link-primary">STATIC_SITE_SPEC.md v1.6.0</a>. The spec is the constitution. Quartermaster is the government that enforces it.</p>

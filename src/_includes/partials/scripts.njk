@@ -1,0 +1,26 @@
+{# Stimulus via importmap (no build step required) #}
+<script type="importmap">
+{
+  "imports": {
+    "@hotwired/stimulus": "https://unpkg.com/@hotwired/stimulus@3.2.2/dist/stimulus.js"
+  }
+}
+</script>
+
+<script type="module" src="{{ '/assets/js/application.js' | url }}"></script>
+
+{# Web3Forms for contact forms #}
+{% if site.forms.web3formsKey %}
+<script src="https://web3forms.com/client/script.js" async defer></script>
+{% endif %}
+
+{# Google Analytics 4 #}
+{% if site.analytics.ga4 %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4 }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.analytics.ga4 }}');
+</script>
+{% endif %}

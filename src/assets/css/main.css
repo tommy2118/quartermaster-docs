@@ -1,0 +1,186 @@
+/* =============================================================================
+   TAILWIND CSS 4.x ENTRY POINT
+   ============================================================================= */
+
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* =============================================================================
+   SOURCE PATHS
+
+   Tell Tailwind where to scan for class usage. Required in Tailwind 4.
+   Without this, Tailwind won't detect classes in your templates.
+   ============================================================================= */
+
+@source "../../../src/**/*.njk";
+@source "../../../src/**/*.md";
+@source "../../../src/**/*.html";
+
+/* =============================================================================
+   THEME CONFIGURATION
+
+   Tailwind 4 uses CSS-first configuration. All customizations live here.
+   Reference: https://tailwindcss.com/docs/theme
+   ============================================================================= */
+
+@theme {
+  /* ---------------------------------------------------------------------------
+     COLORS
+
+     Define project colors. Use semantic names.
+     Format: --color-[name]-[shade]: [value];
+     --------------------------------------------------------------------------- */
+
+  /* Example: Custom brand colors */
+  /* --color-brand-50: oklch(0.97 0.01 250); */
+  /* --color-brand-500: oklch(0.55 0.15 250); */
+  /* --color-brand-900: oklch(0.25 0.08 250); */
+
+  /* ---------------------------------------------------------------------------
+     FONTS
+
+     Format: --font-[name]: [stack];
+     --------------------------------------------------------------------------- */
+
+  /* Example: Custom font stack */
+  /* --font-display: "Inter", system-ui, sans-serif; */
+
+  /* ---------------------------------------------------------------------------
+     SPACING
+
+     Extend or override spacing scale.
+     Format: --spacing-[key]: [value];
+     --------------------------------------------------------------------------- */
+
+  /* ---------------------------------------------------------------------------
+     BREAKPOINTS
+
+     Format: --breakpoint-[name]: [value];
+     --------------------------------------------------------------------------- */
+
+  /* Defaults are fine for most projects:
+     --breakpoint-sm: 40rem;   (640px)
+     --breakpoint-md: 48rem;   (768px)
+     --breakpoint-lg: 64rem;   (1024px)
+     --breakpoint-xl: 80rem;   (1280px)
+     --breakpoint-2xl: 96rem;  (1536px)
+  */
+
+  /* ---------------------------------------------------------------------------
+     ANIMATIONS
+
+     Format: --animate-[name]: [keyframe-name] [duration] [timing] [iteration];
+     --------------------------------------------------------------------------- */
+}
+
+/* =============================================================================
+   BASE STYLES
+
+   Global element defaults. Use sparingly.
+   ============================================================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Improve focus visibility */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* =============================================================================
+   COMPONENTS
+
+   Reusable component classes. Prefer utilities; use components sparingly.
+   ============================================================================= */
+
+@layer components {
+  /* Add reusable component classes here */
+}
+
+/* =============================================================================
+   UTILITIES
+
+   Custom utility classes. Should be single-purpose.
+   ============================================================================= */
+
+@layer utilities {
+  /* Scale utility for hover effects */
+  .scale-102 { transform: scale(1.02); }
+
+  /* Text gradient utility */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--color-primary, #9333EA), var(--color-secondary, #3B82F6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* =============================================================================
+   MOTION ANIMATIONS
+   ============================================================================= */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.6s ease-out forwards; }
+.animate-slide-in-up { animation: slide-in-up 0.6s ease-out forwards; }
+.animate-slide-in-left { animation: slide-in-left 0.6s ease-out forwards; }
+
+/* =============================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================================================
+   PRINT STYLES
+   ============================================================================= */
+
+@media print {
+  /* Hide interactive elements */
+  nav, footer, .share-buttons, .reading-progress,
+  button, [data-controller] { display: none !important; }
+
+  /* Reset backgrounds for print */
+  body, main, article {
+    background: white !important;
+    color: #1a1a1a !important;
+  }
+
+  /* Show URLs for external links */
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
+
+  /* Prevent page breaks inside content blocks */
+  h1, h2, h3, h4 { page-break-after: avoid; }
+  p, li, blockquote { orphans: 3; widows: 3; }
+}
