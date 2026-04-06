@@ -54,5 +54,16 @@ description: "Complete reference for all Quartermaster CLI commands."
 <h2 class="text-2xl font-bold mb-4">qm promote --to=rails</h2>
 <p class="mb-8">Convert a static site to a Rails application. Creates a sibling directory with converted templates, data, and routes.</p>
 
+<h2 class="text-2xl font-bold mb-4">qm generate event NAME</h2>
+<p class="mb-2">Register a Pulse key event in <code>config/pulse_events.yml</code>. Rails mode only.</p>
+<div class="overflow-x-auto mb-8">
+  <table class="table">
+    <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>--description</code></td><td>(placeholder)</td><td>What this event tracks</td></tr>
+    </tbody>
+  </table>
+</div>
+
 <h2 class="text-2xl font-bold mb-4">qm version</h2>
 <p>Print the gem version and spec version. Also available as <code>qm --version</code> or <code>qm -v</code>.</p>

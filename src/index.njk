@@ -13,7 +13,7 @@ description: "Quartermaster scaffolds static websites and Rails applications fro
       {{ site.description }}
     </p>
     <div class="flex gap-4 justify-center">
-      <a href="/getting-started/" class="btn btn-primary btn-lg">Get Started</a>
+      <a href="{{ '/getting-started/' | url }}" class="btn btn-primary btn-lg">Get Started</a>
       <a href="https://github.com/tommy2118/quartermaster" class="btn btn-outline btn-lg">GitHub</a>
     </div>
   </div>
@@ -34,7 +34,7 @@ description: "Quartermaster scaffolds static websites and Rails applications fro
     <div class="card bg-base-100 shadow-md">
       <div class="card-body">
         <h3 class="card-title text-xl">Rails Mode</h3>
-        <p class="text-gray-600">Rails 8+ with Propshaft, Solid Queue, Solid Cache, built-in auth, and PostgreSQL. For applications needing a database and backend.</p>
+        <p class="text-gray-600">Rails 8+ with Propshaft, Solid Stack, built-in auth, PostgreSQL, and Pulse analytics baked in.</p>
         <div class="mt-4">
           <code class="bg-base-200 px-3 py-1 rounded text-sm">qm new my-app --mode=rails</code>
         </div>
@@ -46,19 +46,20 @@ description: "Quartermaster scaffolds static websites and Rails applications fro
 <section class="bg-base-200 py-16">
   <div class="container mx-auto px-4">
     <h2 class="text-3xl font-bold text-center mb-12">Generators</h2>
-    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
       <div class="text-center">
-        <div class="text-4xl mb-3">+</div>
         <h3 class="font-semibold mb-2">Pages</h3>
-        <code class="text-sm">qm generate page about</code>
+        <code class="text-sm">qm generate page</code>
       </div>
       <div class="text-center">
-        <div class="text-4xl mb-3">~</div>
         <h3 class="font-semibold mb-2">Controllers</h3>
-        <code class="text-sm">qm generate controller toggle</code>
+        <code class="text-sm">qm generate controller</code>
       </div>
       <div class="text-center">
-        <div class="text-4xl mb-3">^</div>
+        <h3 class="font-semibold mb-2">Events</h3>
+        <code class="text-sm">qm generate event</code>
+      </div>
+      <div class="text-center">
         <h3 class="font-semibold mb-2">Promotion</h3>
         <code class="text-sm">qm promote --to=rails</code>
       </div>
@@ -67,17 +68,46 @@ description: "Quartermaster scaffolds static websites and Rails applications fro
 </section>
 
 <section class="container mx-auto px-4 py-16">
-  <h2 class="text-3xl font-bold text-center mb-12">7 Preset Stimulus Controllers</h2>
-  <div class="flex flex-wrap gap-3 justify-center max-w-2xl mx-auto">
-    <span class="badge badge-lg badge-outline">toggle</span>
-    <span class="badge badge-lg badge-outline">animate</span>
-    <span class="badge badge-lg badge-outline">mobile-nav</span>
-    <span class="badge badge-lg badge-outline">form</span>
-    <span class="badge badge-lg badge-outline">reading-progress</span>
-    <span class="badge badge-lg badge-outline">clipboard</span>
-    <span class="badge badge-lg badge-outline">analytics</span>
-  </div>
-  <p class="text-center text-gray-600 mt-4">
-    Battle-tested controllers from the Static Site Spec, ready to use.
+  <h2 class="text-3xl font-bold text-center mb-12">Pulse Analytics</h2>
+  <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">
+    First-party analytics baked into every Rails app. No Google Analytics. No cookies. Hashed IPs. 90-day retention. Admin dashboard included.
   </p>
+  <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+    <div class="card bg-base-100 shadow-md">
+      <div class="card-body">
+        <h3 class="card-title text-lg">Data Collection</h3>
+        <p class="text-gray-600 text-sm">page_view, duration, clicks, scroll depth, form submissions. Bot detection. Session management.</p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow-md">
+      <div class="card-body">
+        <h3 class="card-title text-lg">Key Events</h3>
+        <p class="text-gray-600 text-sm">Register custom events via CLI or YAML. Track from JS with <code>Pulse.track()</code> or Ruby with <code>EventTracker</code>.</p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow-md">
+      <div class="card-body">
+        <h3 class="card-title text-lg">MCP Server</h3>
+        <p class="text-gray-600 text-sm">7 Claude Desktop tools: query analytics, manage events, review metrics. AI-ready from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-base-200 py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">7 Preset Stimulus Controllers</h2>
+    <div class="flex flex-wrap gap-3 justify-center max-w-2xl mx-auto">
+      <span class="badge badge-lg badge-outline">toggle</span>
+      <span class="badge badge-lg badge-outline">animate</span>
+      <span class="badge badge-lg badge-outline">mobile-nav</span>
+      <span class="badge badge-lg badge-outline">form</span>
+      <span class="badge badge-lg badge-outline">reading-progress</span>
+      <span class="badge badge-lg badge-outline">clipboard</span>
+      <span class="badge badge-lg badge-outline">analytics</span>
+    </div>
+    <p class="text-center text-gray-600 mt-4">
+      Battle-tested controllers from the Static Site Spec, ready to use.
+    </p>
+  </div>
 </section>

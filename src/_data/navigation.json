@@ -3,7 +3,8 @@
     { "label": "Home", "url": "/" },
     { "label": "Getting Started", "url": "/getting-started/" },
     { "label": "Commands", "url": "/commands/" },
-    { "label": "Templates", "url": "/templates/" }
+    { "label": "Templates", "url": "/templates/" },
+    { "label": "Pulse", "url": "/pulse/" }
   ],
   "footer": [
     { "label": "GitHub", "url": "https://github.com/tommy2118/quartermaster" },
